@@ -1,5 +1,5 @@
 # Starts an old SotaHub and lets it replace itself with the newest release, using the button a person would use.
-# Nobody is signed in, so this only works with a public release. Before the first one, there is nothing to test.
+# SotaHub looks for its own versions without a sign-in, so this only works with a public release. Before the first one, there is nothing to test.
 param([Parameter(Mandatory)] [string] $Exe, [Parameter(Mandatory)] [string] $Pictures)
 
 . "$PSScriptRoot/ui-tools.ps1"

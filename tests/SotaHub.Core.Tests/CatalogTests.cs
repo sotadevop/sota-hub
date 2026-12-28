@@ -76,6 +76,15 @@ public class CatalogTests
     }
 
     [Fact]
+    public async Task Shows_public_apps_when_the_token_cannot_list_private_ones()
+    {
+        _web.Json(Repos, $"[{Repo("group-launcher")}]");
+        Releases("group-launcher", Release("v1.0.2", "GroupLauncher.exe"));
+        _web.Pages["https://api.github.com/user/installations?per_page=100"] = () => new HttpResponseMessage(HttpStatusCode.Forbidden);
+        Assert.Equal("GroupLauncher", Assert.Single(await Catalog.LoadAsync("token", Cancel)).Name);
+    }
+
+    [Fact]
     public async Task Finds_versions_on_every_page()
     {
         _web.Json(Repos, $"[{Repo("demo")}]");

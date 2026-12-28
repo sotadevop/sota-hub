@@ -34,6 +34,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: ./tests/ui-test.ps1 -Exe publish/SotaHub.exe -Pictures pictures
 
+      # The first test shows that SotaHub works without one. All of them together would ask GitHub too often that way.
+      - name: Give the next tests a sign-in
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          . ./tests/credentials.ps1
+          Save-SignIn $env:GH_TOKEN
+
       - name: Start without a taskbar
         env:
           GH_TOKEN: ${{ github.token }}
@@ -65,6 +73,8 @@ jobs:
           & "$env:RUNNER_TEMP/inno/ISCC.exe" -q "-DAppVersion=$version" installer/SotaHub.iss
 
       - name: Install and uninstall SotaHub
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: ./tests/installer-test.ps1 -Setup publish/SotaHub.Setup.exe
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

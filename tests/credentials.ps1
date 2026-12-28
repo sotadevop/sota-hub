@@ -29,3 +29,8 @@ public static bool Save(string name, string secret) {
     } finally { Marshal.FreeHGlobal(blob); }
 }
 '@
+
+# Without a sign-in, GitHub answers only 60 questions an hour, and every start of SotaHub asks about ten.
+function Save-SignIn($token) {
+    if (-not [Test.Credentials]::Save('SotaHub GitHub sign-in', (@{ Access = $token } | ConvertTo-Json -Compress))) { throw 'The sign-in could not be saved' }
+}

@@ -111,7 +111,18 @@ public sealed partial class Catalog(HttpClient http, string owner, string ownRep
     private async Task<List<Repo>> LoadPermittedReposAsync(string token, CancellationToken cancel)
     {
         var repos = new List<Repo>();
-        foreach (var installation in (await GetAsync<Installations>($"user/installations?per_page={PageSize}", token, cancel)).Items)
+        Installations installations;
+        try
+        {
+            installations = await GetAsync<Installations>($"user/installations?per_page={PageSize}", token, cancel);
+        }
+        catch (HttpRequestException e) when (e.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.NotFound)
+        {
+            // This token isn't from SotaHub's own sign-in. The public apps are still there.
+            return repos;
+        }
+
+        foreach (var installation in installations.Items)
         {
             if (!installation.Account.Login.Equals(owner, StringComparison.OrdinalIgnoreCase)) continue;
             List<Repo> found;

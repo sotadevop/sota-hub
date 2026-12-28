@@ -47,12 +47,13 @@ function Install-SotaHub {
 
     # As after an update that SotaHub did itself.
     Set-ItemProperty $entry DisplayVersion '0.0.1'
+    Save-SignIn $env:GH_TOKEN
     Start-Process $exe
     Wait-For 'SotaHub corrects its version in Windows' { (Get-ItemProperty $entry).DisplayVersion -eq $version }
     Wait-For 'SotaHub puts GroupLauncher on its list' { (Test-Path $list) -and (Get-Content $list) -contains 'GroupLauncher' }
     Assert-Exists $true $unpacked
 
-    if (-not [Test.Credentials]::Save($signIn, 'test')) { throw 'The sign-in could not be saved' }
+    if (-not [Test.Credentials]::Exists($signIn)) { throw 'SotaHub lost the sign-in' }
     New-Item -ItemType Directory -Force $mods, $stranger | Out-Null
     Set-Content (Join-Path $mods 'old.jar') 'mod'
 }
