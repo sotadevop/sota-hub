@@ -1,0 +1,14 @@
+bin/
+obj/
+TestResults/
+.vs/
+*.user
+publish/
+PROGRESS.md
+publish-old/
+pictures/
+mac/build/
+mac/SotaHub.dmg
+xcuserdata/
+.DS_Store
+.env

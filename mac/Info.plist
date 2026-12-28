@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Everything else in here is added by Xcode. macOS shows this if it asks whether SotaHub may read a disk. -->
+	<key>NSRemovableVolumesUsageDescription</key>
+	<string>SotaHub opens the disk images that it downloads, to install the apps in them.</string>
+</dict>
+</plist>
