@@ -32,7 +32,7 @@ import Observation
         tools = AppModel.Tools(
             installer: installer, control: control, github: github, login: login, settings: settings)
         own = OwnModel(
-            update: SelfUpdate(catalog: catalog, signature: .sota, login: login, packages: packages, control: control, running: running),
+            update: SelfUpdate(catalog: catalog, login: login, packages: packages, control: control, running: running),
             removal: Removal(
                 installer: installer, login: login, running: running,
                 traces: Removal.traces(of: Bundle.main.bundleIdentifier ?? "", support: folder)),

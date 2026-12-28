@@ -10,7 +10,7 @@ Installs and updates sota's apps and Minecraft mods. Two native apps: one for Wi
 - **Update by itself**, per app, unless it stays on one version: checked when SotaHub starts and every hour while it is open.
 - **Finds apps you installed by hand** and offers updates for them.
 - **Minecraft mods**, in the instances of [Prism Launcher](https://prismlauncher.org) that use Fabric. More below.
-- **Updates itself.** A bar at the top says when a new SotaHub is ready. One click replaces it and starts the new version. SotaHub only takes a version that sota signed with a key that isn't on GitHub.
+- **Updates itself.** A bar at the top says when a new SotaHub is ready. One click replaces it and starts the new version.
 - **Safe downloads.** A file is only installed when its checksum matches the one GitHub calculated. Until then the old version stays.
 - **Never in the way of other programs.** On Windows, SotaHub doesn't install into a folder that has other files in it, and asks before it replaces a program it doesn't know. On the Mac, it doesn't replace another app with the same name. What you uninstall goes to the Recycle Bin or the Trash, so you can get it back.
 
@@ -41,7 +41,7 @@ If SotaHub has put replaced mod files aside, it asks whether to keep them.
 2. Open it. SotaHub isn't notarized by Apple (that needs a paid developer account), so macOS blocks the first start. Open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
 3. If macOS later stops SotaHub from changing an app, allow it under **Privacy & Security > App Management**.
 
-Apps that SotaHub installs open without step 2. SotaHub checks each file against GitHub's checksum and the app's signature, but Apple hasn't checked these apps. So whoever controls the GitHub account decides which apps get installed. Only SotaHub itself also needs sota's signature.
+Apps that SotaHub installs open without step 2. SotaHub checks each file against GitHub's checksum and the app's signature, but Apple hasn't checked these apps. So whoever controls the GitHub account decides what gets installed.
 
 ## Remove SotaHub from a Mac
 
@@ -93,7 +93,6 @@ Tick "Set as a pre-release" on GitHub to make a release a beta. The picture is `
 - `src/SotaHub.Core`: finding, downloading, checking and installing. No interface, so it can be tested on its own.
 - `src/SotaHub.WinUI`: the Windows interface, made with WinUI 3.
 - `installer`: makes `SotaHub.Setup.exe` with [Inno Setup 7](https://jrsoftware.org/isinfo.php), which is free.
-- `signing`: makes the update key and signs a release.
 - `tests`: tests for the core, and the `.ps1` files, which click through the real app on Windows.
 - `mac`: the Mac app, made with SwiftUI. `SotaHub/Core` and `SotaHub/Interface` are split in the same way, and the tests are next to them.
 
@@ -107,9 +106,4 @@ The second and third command need Windows, and the third needs Inno Setup 7. Git
 
 `mac/build.sh` makes `SotaHub.dmg`. It needs a Mac with Xcode 27. GitHub runs it when something in `mac` changes and for every release.
 
-## Release a new version
-
-1. Raise `<Version>` in `Directory.Build.props` on main. GitHub builds both apps and prepares a draft release.
-2. Get the newest main branch and run `signing/release.sh 1.2.3` in the Terminal app on a Mac. It shows what changed, asks for the update key and publishes the release. It needs [GitHub's command line tool](https://cli.github.com), signed in.
-
-The update key is in Apple's Passwords app, never on GitHub. `signing/make-key.sh` made it, and `ReleaseSignature.cs` and `ReleaseSignature.swift` hold its public half, which can only check signatures. So someone who gets into the GitHub account still can't send a bad SotaHub to the people who have it. If the key is lost, everybody has to download one version by hand, with a new key in it.
+A new `<Version>` in `Directory.Build.props` on main releases both apps together.

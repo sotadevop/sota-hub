@@ -10,7 +10,7 @@ public enum Channel
 }
 
 /// <summary>One version of an app that can be downloaded.</summary>
-/// <param name="Sha256">The checksum GitHub calculated for the file, in lowercase hex. For SotaHub itself, the one that sota signed.</param>
+/// <param name="Sha256">The checksum GitHub calculated for the file, in lowercase hex.</param>
 /// <param name="Minecraft">For a mod: the Minecraft version in the file name, if there is one.</param>
 public sealed record AppRelease(
     AppVersion Version, bool IsPrerelease, string FileName, Uri Download, long Size, string Sha256, string? Minecraft = null);

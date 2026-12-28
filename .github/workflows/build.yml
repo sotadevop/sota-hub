@@ -1,5 +1,5 @@
 # Tests, builds and clicks through SotaHub on a real Windows machine.
-# A new <Version> in Directory.Build.props on main becomes a draft release. sota signs and publishes it, see signing/release.sh.
+# A new <Version> in Directory.Build.props on main is released by itself.
 # Actions are named by their exact commit, because a tag like v7 can be moved to other code later.
 name: Build
 
@@ -125,14 +125,10 @@ jobs:
           pattern: SotaHub*
           merge-multiple: true
 
-      # Only prepared, not published: SotaHub refuses a new version that sota didn't sign, see signing/release.sh.
-      - name: Prepare the release
+      - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
           version: ${{ needs.version.outputs.new }}
         run: |
-          # An older build of this version that was never signed makes room for this one.
-          if [ "$(gh release view "v$version" --json isDraft --jq .isDraft 2> /dev/null)" = true ]; then
-            gh release delete "v$version" --yes
-          fi
-          gh release create "v$version" SotaHub.exe SotaHub.Setup.exe SotaHub.dmg --draft --target "$GITHUB_SHA" --title "SotaHub $version" --generate-notes
+          sha256sum SotaHub.exe SotaHub.Setup.exe SotaHub.dmg > SHA256SUMS.txt
+          gh release create "v$version" SotaHub.exe SotaHub.Setup.exe SotaHub.dmg SHA256SUMS.txt --target "$GITHUB_SHA" --title "SotaHub $version" --generate-notes

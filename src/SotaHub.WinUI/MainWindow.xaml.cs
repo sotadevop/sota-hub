@@ -41,7 +41,7 @@ public sealed partial class MainWindow : Window
         _modInstaller = new ModInstaller(http, _login, Path.Combine(App.DataFolder, "Replaced mods"));
         Minecraft = new MinecraftViewModel(_modInstaller, Path.Combine(App.DataFolder, "minecraft.json"));
         Minecraft.InstanceChanged += OnInstanceChanged;
-        var update = new SelfUpdate(http, _catalog, ReleaseSignature.Sota, Environment.ProcessPath!, RunningVersion());
+        var update = new SelfUpdate(http, _catalog, Environment.ProcessPath!, RunningVersion());
         Own = new SelfUpdateViewModel(update, _login);
 
         InitializeComponent();

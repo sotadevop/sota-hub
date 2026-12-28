@@ -80,16 +80,6 @@ public sealed partial class Catalog(HttpClient http, string owner, string ownRep
     public Task<IReadOnlyList<AppRelease>> LoadOwnReleasesAsync(CancellationToken cancel = default) => AskAsync(async limited =>
         ToAppReleases(await LoadReleasesAsync(ownRepo, token: null, limited), ownRepo, isPrivate: false, ProgramFile()), cancel);
 
-    /// <summary>A small file that belongs to the same release, or null when it isn't there.</summary>
-    public Task<byte[]?> LoadNextToAsync(AppRelease release, string fileName, CancellationToken cancel = default) => AskAsync(async limited =>
-    {
-        // Not GetByteArrayAsync, because a missing file is an answer and not a problem with the connection.
-        using var response = await http.GetAsync(new Uri(release.Download, fileName), limited);
-        if (response.StatusCode is HttpStatusCode.NotFound) return null;
-        response.EnsureSuccessStatusCode();
-        return await response.Content.ReadAsByteArrayAsync(limited);
-    }, cancel);
-
     /// <summary>Asks GitHub with a time limit, and turns failures into something a person can read.</summary>
     private static async Task<T> AskAsync<T>(Func<CancellationToken, Task<T>> ask, CancellationToken cancel)
     {

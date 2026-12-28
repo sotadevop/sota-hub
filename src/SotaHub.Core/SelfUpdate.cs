@@ -5,27 +5,19 @@ namespace SotaHub.Core;
 /// deleted, but it can be renamed. So the running file steps aside, the new one takes its place and is started,
 /// and the new version removes the old file.
 /// </summary>
-/// <param name="signature">Knows whether a new version really comes from sota.</param>
 /// <param name="exe">The file SotaHub was started from. It is updated where it is.</param>
-public sealed class SelfUpdate(HttpClient http, Catalog catalog, ReleaseSignature signature, string exe, AppVersion running)
+public sealed class SelfUpdate(HttpClient http, Catalog catalog, string exe, AppVersion running)
 {
     private string Download => exe + ".download";
     private string Old => exe + ".old";
 
     public AppVersion Running => running;
 
-    /// <summary>The newest finished version with its signed checksum, or null when this one is the newest.</summary>
+    /// <summary>The newest finished version, or null when this one is the newest.</summary>
     public async Task<AppRelease?> FindAsync(CancellationToken cancel = default)
     {
         var newest = (await catalog.LoadOwnReleasesAsync(cancel)).FirstOrDefault(r => !r.IsPrerelease);
-        if (newest is null || newest.Version.CompareTo(running) <= 0) return null;
-
-        var list = await catalog.LoadNextToAsync(newest, ReleaseSignature.ListName, cancel);
-        var signed = await catalog.LoadNextToAsync(newest, ReleaseSignature.SignatureName, cancel);
-        var checksum = list is null || signed is null ? null : signature.ChecksumOf(newest.FileName, newest.Version, list, signed);
-        return checksum is null
-            ? throw new HubException($"SotaHub {newest.Version} on GitHub isn't signed by sota, so it wasn't installed. Ask sota before you install it by hand.")
-            : newest with { Sha256 = checksum };
+        return newest is not null && newest.Version.CompareTo(running) > 0 ? newest : null;
     }
 
     /// <summary>Puts the checked new version next to the running one. Nothing is replaced yet.</summary>

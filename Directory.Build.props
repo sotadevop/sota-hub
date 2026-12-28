@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <!-- The one place the version lives. A new number on main becomes a draft release by itself. -->
+    <!-- The one place the version lives. A new number on main is released by itself. -->
     <Version>0.6.0</Version>
     <Authors>sota</Authors>
     <Nullable>enable</Nullable>

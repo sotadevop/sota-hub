@@ -42,17 +42,6 @@ struct Catalog: Sendable {
         }
     }
 
-    /// A small file that belongs to the same release, or nil when it isn't there.
-    func file(_ name: String, nextTo release: AppRelease) async throws -> Data? {
-        let address = release.download.deletingLastPathComponent().appending(path: name)
-        do {
-            return try await github.data(for: address, accept: "application/octet-stream", token: nil)
-        } catch let refusal as GitHub.Refusal {
-            guard refusal.status == 404 else { throw GitHub.unreachable }
-            return nil
-        }
-    }
-
     /// The repositories the person gave SotaHub access to on GitHub.
     private func sharedRepos(token: String?) async throws -> [Repo] {
         guard let token else { return [] }

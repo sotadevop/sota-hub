@@ -27,8 +27,8 @@ struct AppRelease: Sendable, Equatable {
     let fileName: String
     let download: URL
     let size: Int64
-    /// The checksum GitHub calculated for the file, in lowercase hex. For SotaHub itself, the one that sota signed.
-    var sha256: String
+    /// The checksum GitHub calculated for the file, in lowercase hex.
+    let sha256: String
 }
 
 /// An app from the catalog, with every version made for the Mac, newest first.

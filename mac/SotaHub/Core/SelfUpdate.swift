@@ -4,25 +4,16 @@ import Foundation
 /// place and is started, and then this one quits.
 struct SelfUpdate: Sendable {
     let catalog: Catalog
-    /// Knows whether a new version really comes from sota.
-    let signature: ReleaseSignature
     let login: GitHubLogin
     let packages: PackageLoader
     let control: any AppControl
     /// The app that is running now. It is updated where it is.
     let running: AppBundle
 
-    /// The newest finished version with its signed checksum, or nil when this one is the newest.
+    /// The newest finished version, or nil when this one is the newest.
     func find() async throws -> AppRelease? {
-        guard let version = running.version,
-              var newest = try await catalog.ownReleases().first(where: { !$0.isPrerelease }), newest.version > version else { return nil }
-        guard let list = try await catalog.file(ReleaseSignature.listName, nextTo: newest),
-              let signed = try await catalog.file(ReleaseSignature.signatureName, nextTo: newest),
-              let checksum = signature.checksum(of: newest.fileName, version: newest.version, list: list, signature: signed) else {
-            throw HubError("SotaHub \(newest.version) on GitHub isn't signed by sota, so it wasn't installed. Ask sota before you install it by hand.")
-        }
-        newest.sha256 = checksum
-        return newest
+        guard let version = running.version else { return nil }
+        return try await catalog.ownReleases().first { !$0.isPrerelease && $0.version > version }
     }
 
     /// Downloads and checks the new version. Nothing is replaced yet.
