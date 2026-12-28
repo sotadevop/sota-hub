@@ -1,5 +1,6 @@
 # Tests and builds SotaHub for Mac on a real Mac. GitHub has few of those, so this only runs when something in mac/
 # changed, and for a release (build.yml calls it then).
+# When GitHub has no free Mac within 15 minutes, it cancels the job before the first step. retry.yml asks again then.
 name: Mac
 
 on:
