@@ -105,7 +105,7 @@ ISCC -DAppVersion=1.2.3 installer/SotaHub.iss
 
 The second and third command need Windows, and the third needs Inno Setup 7. GitHub runs all of them on every push (Actions tab, download `SotaHub`).
 
-`mac/build.sh` makes `SotaHub.dmg`. It needs a Mac with Xcode 27. GitHub runs it when something in `mac` changes and for every release, because Mac minutes are expensive.
+`mac/build.sh` makes `SotaHub.dmg`. It needs a Mac with Xcode 27. GitHub runs it when something in `mac` changes and for every release.
 
 ## Release a new version
 

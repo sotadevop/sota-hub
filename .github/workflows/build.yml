@@ -82,7 +82,7 @@ jobs:
             publish/SotaHub.Setup.exe
           retention-days: 30
 
-  # Says whether main has a version that isn't released yet, so that the expensive Mac only runs for a release.
+  # Says whether main has a version that isn't released yet, so that the Mac only runs for a release.
   version:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04

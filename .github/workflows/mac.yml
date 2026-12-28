@@ -1,5 +1,5 @@
-# Tests and builds SotaHub for Mac on a real Mac. Minutes on a Mac cost ten times as much as on Linux, so this only
-# runs when something in mac/ changed, and for a release (build.yml calls it then).
+# Tests and builds SotaHub for Mac on a real Mac. GitHub has few of those, so this only runs when something in mac/
+# changed, and for a release (build.yml calls it then).
 name: Mac
 
 on:
