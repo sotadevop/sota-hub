@@ -107,3 +107,7 @@ The second and third command need Windows, and the third needs Inno Setup 7. Git
 `mac/build.sh` makes `SotaHub.dmg`. It needs a Mac with Xcode 27. GitHub runs it when something in `mac` changes and for every release.
 
 A new `<Version>` in `Directory.Build.props` on main releases both apps together.
+
+## License
+
+[GNU General Public License v3.0](LICENSE). You may use, change and share SotaHub, but any distributed version, including a modified one, must be released under the GPL-3.0 with its source code. Microsoft's Windows App SDK, which the Windows app uses, keeps its own license.
