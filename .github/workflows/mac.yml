@@ -29,6 +29,16 @@ jobs:
         with:
           persist-credentials: false
 
+      # Without a sign-in, GitHub answers only 60 questions an hour per internet address, and its Macs share addresses.
+      # SotaHub takes this one over like the sign-in of its previous version. The token can only read.
+      - name: Give the app a sign-in
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          umask 077
+          mkdir -p "$HOME/Library/Application Support/SotaHub"
+          printf '{"access":"%s"}' "$GH_TOKEN" > "$HOME/Library/Application Support/SotaHub/sign-in-handover.json"
+
       - name: Test the core and click through the app
         env:
           # xcodebuild passes this on to the tests as CI.
