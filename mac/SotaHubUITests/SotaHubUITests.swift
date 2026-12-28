@@ -17,10 +17,11 @@ import XCTest
         XCTAssertTrue(install.waitForExistence(timeout: 30))
         takePicture("1-start")
 
-        let versions = app.popUpButtons.firstMatch
+        // Every app in the list has such a menu. SSHEdit's is the first one below its button.
+        let versions = try XCTUnwrap(app.popUpButtons.allElementsBoundByIndex.first { $0.frame.minY > install.frame.maxY })
         versions.click()
         let first = app.menuItems["Stay on 1.0.0"]
-        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        XCTAssertTrue(first.waitForExistence(timeout: 5), "The menu doesn't offer 1.0.0")
         takePicture("2-versions")
         first.click()
 
