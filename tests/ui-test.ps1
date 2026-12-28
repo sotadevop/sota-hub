@@ -79,6 +79,10 @@ try {
     Find-Element 'Open GroupLauncher' | Out-Null
     if ((Get-FileHash $app).Hash -eq $old) { throw 'It did not return to the newest version' }
 
+    # GroupLauncher was open, so SotaHub opens it again. Its window comes to the front, which would close the menu.
+    for ($i = 0; $i -lt 40 -and -not (Get-Process GroupLauncher -ErrorAction Ignore); $i++) { Start-Sleep -Milliseconds 250 }
+    if (-not (Get-Process GroupLauncher -ErrorAction Ignore)) { throw 'GroupLauncher was not opened again' }
+    Start-Sleep 3
     Invoke-Button 'More options'
     Invoke-Button 'Uninstall'
     Find-Element 'Uninstall GroupLauncher?' | Out-Null
