@@ -113,3 +113,7 @@ The second and third command need Windows, and the third needs Inno Setup 7. Git
 2. Get the newest main branch and run `signing/release.sh 1.2.3` in the Terminal app on a Mac. It shows what changed, asks for the update key and publishes the release. It needs [GitHub's command line tool](https://cli.github.com), signed in.
 
 The update key is in Apple's Passwords app, never on GitHub. `signing/make-key.sh` made it, and `ReleaseSignature.cs` and `ReleaseSignature.swift` hold its public half, which can only check signatures. So someone who gets into the GitHub account still can't send a bad SotaHub to the people who have it. If the key is lost, everybody has to download one version by hand, with a new key in it.
+
+## License
+
+[GNU General Public License v3.0](LICENSE). You may use, change and share SotaHub, but any distributed version, including a modified one, must be released under the GPL-3.0 with its source code. Microsoft's Windows App SDK, which the Windows app uses, keeps its own license.
