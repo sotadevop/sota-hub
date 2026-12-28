@@ -1,0 +1,28 @@
+# GitHub doesn't always have a free Mac. After 15 minutes it gives up on the job, and with that on the whole release.
+# This asks again, up to five times. A job that really failed is left alone.
+name: Retry
+
+on:
+  workflow_run:
+    workflows: [Build, Mac]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  retry:
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt <= 5
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: write # to start the job again; nothing else
+    steps:
+      - name: Start again if no machine was free
+        env:
+          GH_TOKEN: ${{ github.token }}
+          run: repos/${{ github.repository }}/actions/runs/${{ github.event.workflow_run.id }}
+        run: |
+          # A job that no machine ever took has the machine number 0.
+          waiting=$(gh api "$run/jobs" --jq '[.jobs[] | select(.conclusion == "cancelled" and .runner_id == 0)] | length')
+          failed=$(gh api "$run/jobs" --jq '[.jobs[] | select(.conclusion == "failure")] | length')
+          echo "$waiting without a machine, $failed failed"
+          if [ "$waiting" -gt 0 ] && [ "$failed" -eq 0 ]; then gh api -X POST "$run/rerun-failed-jobs"; fi
