@@ -17,7 +17,8 @@ import XCTest
         XCTAssertTrue(install.waitForExistence(timeout: 30))
         takePicture("1-start")
 
-        let versions = app.popUpButtons.firstMatch
+        // Every app has a version menu, and other apps can be higher up in the list.
+        let versions = try XCTUnwrap(app.popUpButtons.allElementsBoundByIndex.first { $0.frame.minY > install.frame.maxY })
         versions.click()
         let first = app.menuItems["Stay on 1.0.0"]
         XCTAssertTrue(first.waitForExistence(timeout: 5))
